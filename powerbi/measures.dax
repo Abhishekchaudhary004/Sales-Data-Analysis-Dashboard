@@ -1,0 +1,10 @@
+-- Add each one separately (New table / New measure)
+Calendar = CALENDAR ( DATE ( YEAR ( MIN ( Sales[Date] ) ), 1, 1 ), DATE ( YEAR ( MAX ( Sales[Date] ) ), 12, 31 ) )
+
+Total Revenue = SUMX ( Sales, Sales[Quantity] * Sales[UnitPrice] )
+Total Profit = SUMX ( Sales, Sales[Quantity] * ( Sales[UnitPrice] - Sales[UnitCost] ) )
+Profit Margin = DIVIDE ( [Total Profit], [Total Revenue] )
+Total Orders = DISTINCTCOUNT ( Sales[OrderID] )
+Average Order Value = DIVIDE ( [Total Revenue], [Total Orders] )
+Revenue LY = CALCULATE ( [Total Revenue], SAMEPERIODLASTYEAR ( 'Calendar'[Date] ) )
+YoY Growth = DIVIDE ( [Total Revenue] - [Revenue LY], [Revenue LY] )
